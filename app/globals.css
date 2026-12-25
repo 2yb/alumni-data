@@ -40,31 +40,22 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .search-wrap input { width: 100%; height: 46px; padding: 0 15px 0 43px; border: 1px solid #424966; border-radius: 10px; background: #20263c; color: var(--ink); font-size: 13px; }
 .search-wrap input::placeholder { color: #aab2cb; }
 
-.alumni-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; align-items: start; }
-.alumni-card { min-width: 0; display: flex; flex-direction: column; min-height: 210px; padding: 18px; border: 1px solid #373e5b; border-radius: 14px; background: #20263d; box-shadow: 0 8px 24px rgba(3, 5, 17, .18); }
-.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.avatar { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: #433765; color: #e1d4ff; font: 600 16px Georgia, serif; }
-.alumni-card:nth-child(3n + 2) .avatar { background: #65404a; color: #ffd5c8; }
-.alumni-card:nth-child(3n) .avatar { background: #35466a; color: #d0e0ff; }
-.batch-tag { max-width: 60%; padding: 6px 9px; border-radius: 6px; background: #34334e; color: #d5c7f5; font-size: 10px; font-weight: 800; letter-spacing: .07em; overflow-wrap: anywhere; }
-.card-identity { margin: 13px 0 14px; }
-.card-identity h3 { margin: 0 0 4px; font-size: 18px; letter-spacing: -.03em; overflow-wrap: anywhere; }
-.card-identity p { margin: 0; color: #b0b9d1; font-size: 13px; overflow-wrap: anywhere; }
-.card-identity .card-phone { margin-top: 6px; color: #d3daf0; }
-.text-divider { color: #8e98b5; }
-.card-details { display: grid; gap: 8px; margin: 0 0 14px; color: #c4cce1; font-size: 13px; overflow-wrap: anywhere; }
-.card-details p { margin: 0; }
-.card-details p > span { display: block; color: #a8b2cc; font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
-.card-details a { color: var(--accent); }
-.memory summary { color: var(--accent); cursor: pointer; font-weight: 650; }
-.memory summary:focus-visible { outline: 3px solid #e8ba84; outline-offset: 3px; }
-.card-details blockquote { margin: 8px 0 0; padding-left: 10px; border-left: 2px solid #8e79b9; color: #c4cce1; font-style: italic; white-space: pre-wrap; overflow-wrap: anywhere; }
-.card-actions { display: flex; gap: 9px; margin-top: auto; padding-top: 12px; border-top: 1px solid #3b425d; }
-.card-actions a { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 38px; padding: 7px 12px; border-radius: 8px; text-align: center; text-decoration: none; overflow-wrap: anywhere; font-size: 12px; font-weight: 700; }
-.call-link { flex: 1; background: #474066; color: #eee5ff; }
-.call-link:hover { background: #574e7b; }
-.whatsapp-link { flex: 1; border: 1px solid #555b78; color: #d6dbee; }
-.whatsapp-link:hover { background: #303750; }
+.table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.table-wrap:focus-visible { outline: 3px solid #e8ba84; outline-offset: 3px; }
+.alumni-table { width: 100%; border-collapse: collapse; background: #20263d; font-size: 13px; text-align: left; }
+.alumni-table th, .alumni-table td { min-width: 110px; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.alumni-table thead th { background: #252b44; color: #c6bbeb; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+.alumni-table tbody th { color: var(--ink); }
+.alumni-table tbody td { color: #c4cce1; }
+.alumni-table tbody tr:last-child th, .alumni-table tbody tr:last-child td { border-bottom: 0; }
+.alumni-table a { color: var(--accent); }
+.alumni-table .table-message { min-width: 200px; white-space: pre-wrap; }
+.table-actions { display: flex; gap: 12px; white-space: nowrap; }
+.pagination { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.pagination button { min-width: 36px; padding: 7px 10px; border: 1px solid #545b7a; border-radius: 8px; background: #20263d; color: var(--ink); cursor: pointer; }
+.pagination button[aria-current="page"] { background: #aa96ee; color: #171328; border-color: #aa96ee; }
+.pagination button:disabled { opacity: .5; cursor: default; }
+.pagination span { color: var(--muted); font-size: 13px; }
 .empty-state { padding: 64px 20px; border: 1px dashed #545b7a; border-radius: 14px; background: #20263d; text-align: center; }
 .empty-state > span { color: #c1aeff; font-size: 30px; }
 .empty-state h3 { margin: 8px 0 4px; font-size: 17px; }
@@ -92,8 +83,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   .directory-intro { padding: 48px 0 36px; }
   .directory-toolbar { align-items: stretch; flex-direction: column; gap: 18px; }
   .search-wrap { width: 100%; }
-  .alumni-grid { grid-template-columns: 1fr; }
-  .alumni-card { min-height: 0; }
   .site-footer { flex-direction: column; gap: 4px; margin-top: 50px; }
   .login-card { padding: 28px; }
   .login-heading { margin-top: 42px; }
